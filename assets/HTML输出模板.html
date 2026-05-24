@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提交表单后展示图文信息 - 图片 alt 标记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #1d1d1f;
+            background: #fbfbfd;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: #1d1d1f;
+        }
+        
+        .header .meta {
+            font-size: 17px;
+            color: #86868b;
+            font-weight: 400;
+        }
+        
+        .header .meta a {
+            color: #06c;
+            text-decoration: none;
+        }
+        
+        .header .meta a:hover {
+            text-decoration: underline;
+        }
+        
+        .image-item {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #d2d2d7;
+        }
+        
+        .image-item:last-of-type {
+            border-bottom: none;
+        }
+        
+        .image-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: #86868b;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 20px;
+        }
+        
+        .field {
+            margin-bottom: 16px;
+        }
+        
+        .field-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+        
+        .field-content {
+            font-size: 17px;
+            color: #1d1d1f;
+            line-height: 1.5;
+        }
+        
+        .field-content a {
+            color: #06c;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        
+        .field-content a:hover {
+            text-decoration: underline;
+        }
+        
+        .alt-section {
+            background: #f5f5f7;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 8px;
+        }
+        
+        .alt-text {
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+            font-size: 15px;
+            color: #1d1d1f;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .copy-btn {
+            background: #0071e3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 980px;
+            font-size: 15px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+        
+        .copy-btn:hover {
+            background: #0077ed;
+        }
+        
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .copy-btn.copied {
+            background: #34c759;
+        }
+        
+        .summary {
+            margin-top: 80px;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+        }
+        
+        .summary h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 20px;
+        }
+        
+        .summary ul {
+            list-style: none;
+        }
+        
+        .summary li {
+            font-size: 17px;
+            color: #1d1d1f;
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+        }
+        
+        .summary li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #34c759;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>提交表单后展示图文信息</h1>
+            <div class="meta">
+                <p><a href="https://help.jinshuju.net/articles/text-modify" target="_blank">help.jinshuju.net/articles/text-modify</a></p>
+                <p>2026-05-14 · 6 张图片</p>
+            </div>
+        </div>
+        
+        <!-- 图片 1 -->
+        <div class="image-item">
+            <div class="image-number">Image 1</div>
+            
+            <div class="field">
+                <div class="field-label">图片链接</div>
+                <div class="field-content">
+                    <a href="https://help-assets.jinshuju.net/assets/file/11966/2.png" target="_blank">https://help-assets.jinshuju.net/assets/file/11966/2.png</a>
+                </div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">上下文</div>
+                <div class="field-content">可以添加链接和纯文本，或者一键插入表单字段，无法插入图片等信息。如需添加链接，请以空格作为结尾。效果如下：</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">推荐 alt 文本</div>
+                <div class="alt-section">
+                    <div class="alt-text">PC|表单设置|数据提交页面文本编辑框添加链接和表单字段显示提交后效果</div>
+                    <button class="copy-btn" onclick="copyAlt(this, 'PC|表单设置|数据提交页面文本编辑框添加链接和表单字段显示提交后效果')">复制</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 图片 2 -->
+        <div class="image-item">
+            <div class="image-number">Image 2</div>
+            
+            <div class="field">
+                <div class="field-label">图片链接</div>
+                <div class="field-content">
+                    <a href="https://help-assets.jinshuju.net/assets/file/11967/3.png" target="_blank">https://help-assets.jinshuju.net/assets/file/11967/3.png</a>
+                </div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">上下文</div>
+                <div class="field-content">专业版及以上套餐支持提交后展示图片（图片大小不超过 5 M）、电话、视频等任何你想要展示给填表人的信息，增强品牌效应。</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">推荐 alt 文本</div>
+                <div class="alt-section">
+                    <div class="alt-text">PC|表单设置|数据提交页面图文展示编辑器上传图片添加电话和视频信息</div>
+                    <button class="copy-btn" onclick="copyAlt(this, 'PC|表单设置|数据提交页面图文展示编辑器上传图片添加电话和视频信息')">复制</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 图片 3 -->
+        <div class="image-item">
+            <div class="image-number">Image 3</div>
+            
+            <div class="field">
+                <div class="field-label">图片链接</div>
+                <div class="field-content">
+                    <a href="https://storage.areacdn.com/tn737kbbfcxn79ja9k5zwui9wnc0?x-oss-process=image%2Fresize%2Cm_lfit%2Cw_2000%2Ch_1000" target="_blank">https://storage.areacdn.com/tn737kbbfcxn79ja9k5zwui9wnc0?x-oss-process=image%2Fresize%2Cm_lfit%2Cw_2000%2Ch_1000</a>
+                </div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">上下文</div>
+                <div class="field-content">上传图片后，可以在图片里插入超链接，以实现点击图片跳转到其他网页的效果。</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">推荐 alt 文本</div>
+                <div class="alt-section">
+                    <div class="alt-text">PC|表单设置|图文展示编辑器选中图片点击「插入链接」按钮设置跳转地址</div>
+                    <button class="copy-btn" onclick="copyAlt(this, 'PC|表单设置|图文展示编辑器选中图片点击「插入链接」按钮设置跳转地址')">复制</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 图片 4 -->
+        <div class="image-item">
+            <div class="image-number">Image 4</div>
+            
+            <div class="field">
+                <div class="field-label">图片链接</div>
+                <div class="field-content">
+                    <a href="https://help-assets.jinshuju.net/assets/file/11968/4.png" target="_blank">https://help-assets.jinshuju.net/assets/file/11968/4.png</a>
+                </div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">上下文</div>
+                <div class="field-content">比如投票场景，需要给填表人提交后展示所有的数据、报表以示公平，可以在「表单设置——数据提交」页面勾选「在填表者填写完成后向其展示结果」功能。展示该功能需要专业版及以上套餐，请先在「设置——查询与分享——对外查询」页面创建一个结果分享地址，如果没有设置，该选项不能被勾选上。</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">推荐 alt 文本</div>
+                <div class="alt-section">
+                    <div class="alt-text">PC|表单设置|数据提交页面勾选「在填表者填写完成后向其展示结果」选项</div>
+                    <button class="copy-btn" onclick="copyAlt(this, 'PC|表单设置|数据提交页面勾选「在填表者填写完成后向其展示结果」选项')">复制</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 图片 5 -->
+        <div class="image-item">
+            <div class="image-number">Image 5</div>
+            
+            <div class="field">
+                <div class="field-label">图片链接</div>
+                <div class="field-content">
+                    <a href="https://help-assets.jinshuju.net/assets/file/11920/1.png" target="_blank">https://help-assets.jinshuju.net/assets/file/11920/1.png</a>
+                </div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">上下文</div>
+                <div class="field-content">如果你需要填表者提交后展示他自己刚填写的数据，你可以勾选「在填表者填写完成后向其展示本次填写的数据」。企业协作版及以上套餐支持设置。</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">推荐 alt 文本</div>
+                <div class="alt-section">
+                    <div class="alt-text">PC|表单设置|数据提交页面勾选「在填表者填写完成后向其展示本次填写的数据」</div>
+                    <button class="copy-btn" onclick="copyAlt(this, 'PC|表单设置|数据提交页面勾选「在填表者填写完成后向其展示本次填写的数据」')">复制</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 图片 6 -->
+        <div class="image-item">
+            <div class="image-number">Image 6</div>
+            
+            <div class="field">
+                <div class="field-label">图片链接</div>
+                <div class="field-content">
+                    <a href="https://help-assets.jinshuju.net/assets/file/12879/8.png" target="_blank">https://help-assets.jinshuju.net/assets/file/12879/8.png</a>
+                </div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">上下文</div>
+                <div class="field-content">填写者提交后页面效果：</div>
+            </div>
+            
+            <div class="field">
+                <div class="field-label">推荐 alt 文本</div>
+                <div class="alt-section">
+                    <div class="alt-text">通用|表单发布|填写者提交表单后页面展示刚填写的数据详情</div>
+                    <button class="copy-btn" onclick="copyAlt(this, '通用|表单发布|填写者提交表单后页面展示刚填写的数据详情')">复制</button>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+    
+    <script>
+        function copyAlt(button, text) {
+            navigator.clipboard.writeText(text).then(function() {
+                const originalText = button.textContent;
+                button.textContent = '已复制';
+                button.classList.add('copied');
+                
+                setTimeout(function() {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('复制失败:', err);
+                alert('复制失败，请手动复制');
+            });
+        }
+    </script>
+</body>
+</html>
